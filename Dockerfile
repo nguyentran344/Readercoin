@@ -1,5 +1,8 @@
 FROM ruby:2.6.6 as base
 
+RUN sed -i 's/deb.debian.org/archive.debian.org/g' /etc/apt/sources.list && \
+    sed -i 's/security.debian.org/archive.debian.org/g' /etc/apt/sources.list || true
+
 MAINTAINER lbellet@heliostech.fr
 
 # By default image is built using RAILS_ENV=production.

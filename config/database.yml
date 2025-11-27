@@ -18,8 +18,14 @@ test:
   database: peatio_test
 
 production:
-  <<: *default
-  database: <%= ENV.fetch('DATABASE_NAME', 'peatio_production') %>
+  adapter: mysql2
+  encoding: utf8
+  database: peatio_production
+  username: peatio
+  password: peatio
+  host: mysql
+  port: 3306
+
 
 archive_db:
   <<: *default
